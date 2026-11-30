@@ -11,7 +11,7 @@ public class CrossBrowserSmokeTest extends BaseTest {
     @Test(groups = {"smoke", "cross-browser"})
     public void homePageLoadsInConfiguredBrowser() {
         getDriver().get("https://the-internet.herokuapp.com/");
-        Capabilities capabilities = ((RemoteWebDriver) getDriver).getCapabilities();
+        Capabilities capabilities = ((RemoteWebDriver) getDriver()).getCapabilities();
         Assert.assertTrue(capabilities.getBrowserName() != null
                 && !capabilities.getBrowserName().isBlank());
         Assert.assertTrue(getDriver().getTitle().contains("The Internet"));
