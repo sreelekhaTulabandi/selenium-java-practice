@@ -23,6 +23,8 @@ The standard suite writes an Extent HTML report to `target/extent-reports/Extent
 
 Selenium Manager (included with Selenium 4.6+) can manage a compatible browser driver automatically in supported environments.
 
+Select a local browser with `-Dbrowser=chrome`, `-Dbrowser=firefox` or `-Dbrowser=edge`. Run the dedicated suites with `-Dtestng.suite=src/test/resources/testng-groups.xml`, `-Dtestng.suite=src/test/resources/testng-grid.xml -Dgrid.url=http://localhost:4444`, or `-Dtestng.suite=src/test/resources/testng-retry.xml`. The retry example intentionally fails once to demonstrate its single retry; it is kept out of the default suite.
+
 ## Project structure
 
 ```text
@@ -43,7 +45,11 @@ src/test/java/
 ├── api/          # REST API checks using Rest Assured
 ├── dataproviders/ # Data-driven TestNG examples
 ├── parallel/     # Thread-isolated browser tests
-└── listeners/    # Extent HTML reporting
+├── listeners/    # Extent HTML reporting
+├── crossbrowser/ # Chrome, Firefox and Edge smoke checks
+├── grid/         # RemoteWebDriver and Selenium Grid
+├── groups/       # TestNG smoke and regression groups
+└── retry/        # Bounded TestNG retry analyzer
 ```
 
 ## Topic tracker
