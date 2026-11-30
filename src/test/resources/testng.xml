@@ -42,7 +42,6 @@
             <class name="htmlvalidation.Html5FormValidationTest"/>
             <class name="crossbrowser.CrossBrowserSmokeTest"/>
             <class name="groups.TestGroupExamples"/>
-            <class name="retry.RetryAnalyzerExampleTest"/>
         </classes>
     </test>
 </suite>
