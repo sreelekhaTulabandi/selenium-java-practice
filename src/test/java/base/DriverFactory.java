@@ -29,7 +29,18 @@ public final class DriverFactory {
 
     public static ChromeOptions chromeOptions() {
         ChromeOptions options = new ChromeOptions();
-        applyCommonSettings(options);
+        applyPageLoadStrategy(options);
+        if (Boolean.parseBoolean(System.getProperty("headless", "false"))) {
+            options.addArguments("--headless=new", "--window-size=1440,900");
+        }
+        if (Boolean.parseBoolean(System.getProperty("incognito", "false"))) {
+            options.addArguments("--incognito");
+        }
+        if (Boolean.parseBoolean(System.getProperty("disableNotifications", "true"))) {
+            options.addArguments("--disable-notifications");
+            options.setExperimentalOption("prefs", java.util.Map.of(
+                    "profile.default_content_setting_values.notifications", 2));
+        }
         LoggingPreferences logging = new LoggingPreferences();
         logging.enable("browser", Level.ALL);
         options.setCapability("goog:loggingPrefs", logging);
@@ -38,7 +49,10 @@ public final class DriverFactory {
 
     public static FirefoxOptions firefoxOptions() {
         FirefoxOptions options = new FirefoxOptions();
-        applyCommonSettings(options);
+        applyPageLoadStrategy(options);
+        if (Boolean.parseBoolean(System.getProperty("headless", "false"))) {
+            options.addArguments("-headless", "--width=1440", "--height=900");
+        }
         if (Boolean.parseBoolean(System.getProperty("incognito", "false"))) {
             options.addArguments("-private");
         }
@@ -47,39 +61,30 @@ public final class DriverFactory {
 
     public static EdgeOptions edgeOptions() {
         EdgeOptions options = new EdgeOptions();
-        applyCommonSettings(options);
+        applyPageLoadStrategy(options);
+        if (Boolean.parseBoolean(System.getProperty("headless", "false"))) {
+            options.addArguments("--headless=new", "--window-size=1440,900");
+        }
         if (Boolean.parseBoolean(System.getProperty("incognito", "false"))) {
             options.addArguments("--inprivate");
+        }
+        if (Boolean.parseBoolean(System.getProperty("disableNotifications", "true"))) {
+            options.addArguments("--disable-notifications");
+            options.setExperimentalOption("prefs", java.util.Map.of(
+                    "profile.default_content_setting_values.notifications", 2));
         }
         return options;
     }
 
-    private static void applyCommonSettings(org.openqa.selenium.MutableCapabilities options) {
+    private static void applyPageLoadStrategy(
+            org.openqa.selenium.remote.AbstractDriverOptions<?> options) {
         String strategy = System.getProperty("pageLoadStrategy", "normal")
                 .trim().toUpperCase(Locale.ROOT);
         try {
-            options.setCapability("pageLoadStrategy", PageLoadStrategy.valueOf(strategy));
+            options.setPageLoadStrategy(PageLoadStrategy.valueOf(strategy));
         } catch (IllegalArgumentException exception) {
             throw new IllegalArgumentException("Unsupported pageLoadStrategy: " + strategy
                     + ". Supported values: normal, eager, none", exception);
-        }
-        if (Boolean.parseBoolean(System.getProperty("headless", "false"))) {
-            if (options instanceof ChromeOptions || options instanceof EdgeOptions) {
-                options.setCapability("goog:chromeOptions",
-                        java.util.Map.of("args", java.util.List.of("--headless=new", "--window-size=1440,900")));
-            } else if (options instanceof FirefoxOptions firefox) {
-                firefox.addArguments("-headless", "--width=1440", "--height=900");
-            }
-        }
-        if (Boolean.parseBoolean(System.getProperty("disableNotifications", "true"))
-                && (options instanceof ChromeOptions || options instanceof EdgeOptions)) {
-            options.setCapability("prefs", java.util.Map.of(
-                    "profile.default_content_setting_values.notifications", 2));
-            if (options instanceof ChromeOptions chrome) {
-                chrome.addArguments("--disable-notifications");
-            } else if (options instanceof EdgeOptions edge) {
-                edge.addArguments("--disable-notifications");
-            }
         }
     }
 }
