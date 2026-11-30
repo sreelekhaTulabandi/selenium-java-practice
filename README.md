@@ -87,6 +87,10 @@ src/test/java/
 | 35 | DOM attributes and properties | Compare initial HTML attributes with live DOM properties | `domproperties/DomAttributePropertyTest` | Added |
 | 36 | Accessibility metadata | Inspect computed accessible names and ARIA roles | `accessibility/AccessibleNameRoleTest` | Added |
 | 37 | HTML5 form validation | Required fields, email validity and native validation messages | `htmlvalidation/Html5FormValidationTest` | Added |
+| 38 | Cross-browser execution | Run the same smoke test with Chrome, Firefox or Edge | `crossbrowser/CrossBrowserSmokeTest` | Added |
+| 39 | Selenium Grid | Execute a RemoteWebDriver test against a Grid endpoint | `grid/RemoteGridExecutionTest` | Added |
+| 40 | TestNG groups | Select smoke and regression tests by group | `groups/TestGroupExamples` | Added |
+| 41 | Retry analyzer | Apply a bounded retry policy to a test method | `retry/RetryOnceAnalyzer` | Added |
 
 ## Practice exercises
 
@@ -304,3 +308,24 @@ This repository is for hands-on learning and SDET interview preparation.
 - Create a required email field and check validity using `checkValidity()`.
 - Exercise empty, malformed and valid values and inspect the browser's native `validationMessage`.
 - Explain the difference between browser constraint validation and application-specific server-side validation.
+
+
+### Topic 38 — Cross-browser execution
+- Run the same smoke test with `-Dbrowser=chrome`, `-Dbrowser=firefox` and `-Dbrowser=edge`.
+- Confirm the browser name through the session capabilities and compare browser-specific option support.
+- Install the selected browser locally; Selenium Manager can resolve compatible drivers in supported environments.
+
+### Topic 39 — Selenium Grid and RemoteWebDriver
+- Start a Selenium Grid 4 standalone instance locally, then pass its URL with `-Dgrid.url=http://localhost:4444`.
+- Run the dedicated remote suite and verify the test creates and quits a remote browser session.
+- Explain the difference between local WebDriver and RemoteWebDriver, and why Grid is useful for parallel and distributed execution.
+
+### Topic 40 — TestNG groups
+- Run only smoke or regression coverage using the dedicated group suite.
+- Add a new test to the appropriate group and verify it is selected without changing Java test logic.
+- Discuss how groups support smoke, sanity, regression and platform-specific test selection.
+
+### Topic 41 — Retry analyzer
+- Run the isolated retry example with `mvn clean test -Dtestng.suite=src/test/resources/testng-retry.xml`.
+- Observe that the sample fails on its first controlled attempt and passes on its single retry.
+- Keep retries bounded; investigate the original failure rather than treating retries as a substitute for fixing flaky tests.
